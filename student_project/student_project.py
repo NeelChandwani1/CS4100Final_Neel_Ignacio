@@ -522,6 +522,10 @@ class RandomForest:
         p1 = (votes == 1).mean(axis = 0)
         return np.column_stack([1.0 - p1, p1])
     
+# ---------------
+# Section B + C Metrics Evaluation and Metrics (Gradient Boosting and Random Forest)
+# ---------------
+    
 def evaluate_models(path = None, test_size = 0.3, random_state = 42):
     '''
     Evaluates the Gradient Boosting and Random Forest models against
