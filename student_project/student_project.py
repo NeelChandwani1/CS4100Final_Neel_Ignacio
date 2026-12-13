@@ -182,7 +182,7 @@ def train_gb_pipeline(X_train=None, y_train=None):
     
     X_train = pd.DataFrame(X_train)
 
-    numeric_cols = [c for c in X_train.colums if pd.api.types.is_numeric_dtype(X_train[c])]
+    numeric_cols = [c for c in X_train.columns if pd.api.types.is_numeric_dtype(X_train[c])]
     categorical_cols = [c for c in X_train.columns if c not in numeric_cols]
 
     transformers = []
@@ -192,14 +192,14 @@ def train_gb_pipeline(X_train=None, y_train=None):
             ("scale", MinMaxScaler()),
         ])
         # Note: may need double parentheses for append
-        transformers.append("num", numeric_steps, numeric_cols)
+        transformers.append(("num", numeric_steps, numeric_cols))
     if categorical_cols:
         categorical_steps = Pipeline([
             ("impute", SimpleImputer(stretegy="most_frequent")),
             ("onehot", OneHotEncoder(handle_unknown = "ignore")),
         ])
         # Same note about double parentheses (check if test failed or error when running)
-        transformers.append("cat", categorical_steps, categorical_cols)
+        transformers.append(("cat", categorical_steps, categorical_cols))
 
     preprocessor = ColumnTransformer(transformers)
 
@@ -245,8 +245,7 @@ def _gini(labels):
 class DecisionTree:
     def __init__(self, max_depth=None):
         """
-        Simple DecisionTree skeleton. Students may implement any reasonable tree
-        representation (tuple/dict/class with 'predict' method).
+        Initializes a decision tree with max depth.
 
         Each node will ask if feature f <= threshold.
         Split chosen at each node is the one with the lowest weighted Gini impurity of
@@ -358,8 +357,7 @@ class DecisionTree:
         return node["label"]
 
     def predict(self, X):
-        """Student: implement prediction traversal using self.tree
-        
+        """
         Generates predictions for collection of examples.
 
         Converts input feats into numpy array and applies _predict_row to each ex.
@@ -368,6 +366,7 @@ class DecisionTree:
         """
         if self.tree is None:
             raise ValueError("DecisionTree has to be fit before predict call")
+        
         X = np.asarray(X, dtype=float)
         return np.array([self._predict_row(row) for row in X])
 
@@ -402,12 +401,24 @@ class RandomForest:
         self.random_state = random_state
         self.trees = []
         self.max_features = max_features
-        self.trees = []
         self.feature_subsets = []
         self.bootstrap_indices = []
 
     def fit(self, X, y):
-        """Student: implement bagging + DecisionTree training"""
+        """
+        Trains random forst by creating multiple decision trees.
+
+        Converts input to numpy arrays then determines num of training rows
+        and available feats.
+
+        For each tree, randomly selects training rows w/ replacement and 
+        randomly selects feats w/o replacement.
+
+        new DecisionTree trained using selected rows and feeats.
+        Fitted tree and indices used to train it are stored for future predictions.
+
+        Returns fitted RandomForest.
+        """
         X = np.asarray(X, dtype = float)
         y = np.asarray(y)
         n_rows, n_features = X.shape
@@ -434,11 +445,12 @@ class RandomForest:
             self.feature_subsets.append(features)
             self.bootstrap_indices.append(rows)
         return self
-        raise NotImplementedError("RandomForest.fit not implemented (student task)")
     
     def _n_sub_features(self, n_features):
         '''
-        How many feats each tree gets from self.max_features
+        Determines how many feats each tree gets from self.max_features
+
+        Result kept between 1 and total num of available feats (each tree gets valid subset)
         '''
         mf = self.max_features
         if mf is None:
@@ -458,28 +470,118 @@ class RandomForest:
     def _all_votes(self, X):
         '''
         (n_estimators, n_rows): each tree's prediction for each row
+
+        Collects predictions made by every decision tree.
+
+        Each tree predicts labels for all input rows using same feat subset
+
+        Returns two dimensional array: 
+            - each row --> decision tree
+            - each col --> input example
         '''
         if not self.trees:
             raise ValueError("RandomForest has to be fit before a predict")
         X = np.asarray(X, dtype = float)
         return np.array([
             tree.predict(X[:, features])
-            for tree, features in zip(self.trees, self.features_subsets)
+            for tree, features in zip(self.trees, self.feature_subsets)
         ])
 
     def predict(self, X):
-        """Student: implement majority-vote across self.trees"""
+        """
+        Predicts labels for the input examples w/ majority voting
+        
+        Collects predictions from all decision trees.
+        For each example:
+            - Finds label that received most votes.
+            - If tie, smallest label is selected.
+        
+        Returns predictions as numpy array.
+        
+        """
         votes = self._all_votes(X)
-        return np.array([_majority_label(votes[:, i]) for i in range(votes.shape[1])])
+        return np.array([
+            _majority_label(votes[:, i]) 
+            for i in range(votes.shape[1])
+        ])
         raise NotImplementedError("RandomForest.predict not implemented (student task)")
     
-    def predict_prob(self, X):
+    def predict_proba(self, X):
         '''
-        Fraction of trees that vote for each class
+        Estimates class probabiltiies using the votes from all the trees.
+
+        Calculates fraction of trees that vote for each class
         Columns: [class 0, class 1].
         Only used to get ROC-AUC
         predict() is the majority vote
+
+        Returns two-col array w/ estimated probs for class 0 and class 1.
         '''
         votes = self._all_votes(X)
+
         p1 = (votes == 1).mean(axis = 0)
         return np.column_stack([1.0 - p1, p1])
+    
+def evaluate_models(path = None, test_size = 0.3, random_state = 42):
+    '''
+    Evaluates the Gradient Boosting and Random Forest models against
+    baseline classifier using held out set.
+
+    Loads and preprocesses dataset, then divides it into stratified training
+    and validation sets to keep class proportions
+
+    Trains DummyClassifier as a baseline, then Gradient Boosting and RF models.
+
+    Each model is evaled using F1 score and ROC_AUC to measure classification performance.
+
+    Returns dict containing training and validation sizes, positive class rate,
+    and eval metrics for each model
+
+    path controls where dataset loaded from
+    test_size determines proportion of data kept for validation
+    random_state controls random splot for resutls
+    '''
+    from sklearn.model_selection import train_test_split
+    from sklearn.dummy import DummyClassifier
+    from sklearn.metrics import f1_score, roc_auc_score
+
+    # Load dataset and prepare for model training
+    df = load_data(path)
+    proc = preprocess_data(df)
+
+    # Separate input feats from target var
+    X = proc.drop(columns = [TARGET])
+    y = proc[TARGET]
+
+    # Splot data while keeping proportion of each target class
+    X_tr, X_val, y_tr, y_val = train_test_split(
+        X, y, test_size = test_size, random_state = random_state, stratify = y
+    )
+
+    # train baseline classifier always predicting most common class
+    dummy = DummyClassifier(strategy = "most_frequent").fit(X_tr, y_tr)
+    dummy_f1 = f1_score(y_val, dummy.predict(X_val), zero_division = 0)
+
+    # train the gradient boosting model and evaluate predictions
+    gb = train_gb_pipeline(X_tr, y_tr)
+    gb_f1 = f1_score(y_val, gb.predict(X_val), zero_division = 0)
+    gb_auc = roc_auc_score(y_val, gb.predict_proba(X_val)[:, 1])
+
+    # init and train the random forest using the same training data.
+    rf = RandomForest(n_estimators = 25, max_depth = None, random_state = random_state, max_features = 1 / 3)
+    rf.fit(X_tr.values, y_tr.values)
+    # Evaluate RF using predicted labels and probabilities.
+    rf_f1 = f1_score(y_val, rf.predict(X_val.values), zero_division = 0)
+    rf_auc = roc_auc_score(y_val, rf.predict_proba(X_val.values)[:, 1])
+
+    # Collect the dataset info and model performance metrics.
+    return {
+        "n_train": len(y_tr),
+        "n_val": len(y_val),
+        "val_positive_rate": float(y_val.mean()),
+        "dummy_f1": float(dummy_f1),
+        "gb_f1": float(gb_f1),
+        "gb_roc_auc": float(gb_auc),
+        "rf_f1": float(rf_f1),
+        "rf_roc_auc": float(rf_auc),
+    }
