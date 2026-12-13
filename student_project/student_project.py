@@ -16,9 +16,21 @@ import pandas as pd
 import numpy as np
 from collections import Counter
 
+TARGET = "at_risk"
+GRADE_COLUMNS = ["G1", "G2", "G3"]
 # -------------------------
 # Section A: Data Loading
 # -------------------------
+def _detect_separator(path):
+    ''' In the full dataset, ";" is used
+     as a separator and in the mini, "," is used.
+     needed to read since separator is specified. '''
+    with open(path, "r") as f:
+        header = f.readline()
+    if header.count(";") > header.count(","):
+        return ";"
+    return ","
+
 def load_data(path=None):
     """
     Load the student dataset.
@@ -36,15 +48,33 @@ def load_data(path=None):
 
     Currently this function is left as a TODO for you to implement.
     """
+    if path is None:
+        candidates = [
+            "student-mat-mini.csv",
+            os.path.join("datasets", "student-mat-mini.csv"),
+            os.path.join("datasets", "student-mat.csv"),
+            "student-mat.csv",
+        ]
+        path = None
+        for name in candidates:
+            for base in [Path(__file__).resolve().parent.parent, Path.cwd()]:
+                full = base / name
+                if full.exists():
+                    path = full
+                    break
+            if path is not None:
+                break
+        if path is None:
+            raise FileNotFoundError(
+                "Could not find student-mat-mini.csv or student-mat.csv"
+                "in the rpeo root or in datasets/"
+            )
+        
+    sep = _detect_separator(path)
+    return pd.read_csv(path, sep=sep)
     # Helpful explicit error rather than returning None
     # Students should implement the loading logic described above.
-    raise NotImplementedError(
-        "load_data() is not implemented. Please load 'student-mat-mini.csv' (repo root) "
-        "or 'datasets/student-mat-mini.csv' and return a pandas DataFrame. "
-        "See scripts/generate_mini_dataset.py for generating the mini CSV."
-    )
-
-
+    
 # -------------------------
 # Section B: Exploratory / Preprocessing helpers
 # -------------------------
@@ -53,9 +83,13 @@ def summary_stats():
     Return a dictionary of summary statistics, e.g.:
         {"mean_G3": ..., "median_absences": ...}
 
-    TODO: implement using load_data().
+    TODO: done!
     """
-    raise NotImplementedError("summary_stats() not implemented. Compute mean_G3 and median_absences.")
+    df = load_data()
+    return {
+        "mean_G3": float(df["G3"].mean()),
+        "median_absences":float(df["absences"].median()),
+    }
 
 
 def compute_correlations():
@@ -64,8 +98,8 @@ def compute_correlations():
 
     TODO: implement using load_data().
     """
-    raise NotImplementedError("compute_correlations() not implemented. Return df.corr(numeric_only=True).")
-
+    df = load_data()
+    return df.corr(numeric_only=True)
 
 def preprocess_data(df):
     """
@@ -81,7 +115,44 @@ def preprocess_data(df):
 
     NOTE: Tests assert target is exactly (G3 < 10) and will fail if you change it.
     """
-    raise NotImplementedError("preprocess_data(df) not implemented. See docstring for expected contract.")
+    df = df.copy()
+
+    # Creating the target col
+    y = (df["G3"] < 10).astype(int)
+
+    # drop grade cols
+    drop_cols = [c for c in GRADE_COLUMNS + [TARGET] if c in df.columns]
+    X = df.drop(columns=drop_cols)
+
+    # missing vals
+    numeric_cols = [c for c in X.columns if pd.api.types.is_numeric_dtype(X[c])]
+    categorical_cols = [c for c in X.columns if c not in numeric_cols]
+
+    for c in numeric_cols:
+        if X[c].isnull().any():
+            X[c] = X[c].fillna(X[c].median())
+    for c in categorical_cols:
+        if X[c].isnull().any():
+            X[c] = X[c].fillna(X[c].mode().iloc[0])
+    
+    # One hto encoding for cat vars
+    if categorical_cols:
+        X[categorical_cols] = X[categorical_cols].astype(object)
+        X = pd.get_dummies(X, columns = categorical_cols, dtype = int)
+    
+    # Make each constant cols 0. Minmax scaling ecah col to [0,1].
+    X = X.astype(float)
+    for c in X.columns:
+        col_min = X[c].min()
+        col_max = X[c].max()
+        if col_max > col_min:
+            X[c] = (X[c] - col_min) / (col_max - col_min)
+        else:
+            X[c] = 0.0
+    
+    # Attach the target.
+    X[TARGET] = y.values
+    return X
 
 
 # -------------------------
