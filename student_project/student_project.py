@@ -589,3 +589,13 @@ def evaluate_models(path = None, test_size = 0.3, random_state = 42):
         "rf_f1": float(rf_f1),
         "rf_roc_auc": float(rf_auc),
     }
+
+if __name__ == "__main__":
+    import sys
+    data_path = sys.argv[1] if len(sys.argv) > 1 else None
+    results = evaluate_models(data_path)
+    for key, value in results.items():
+        if isinstance(value, float):
+            print(f"{key:>18}: {value:.3f}")
+        else:
+            print(f"{key:>18}: {value}")
