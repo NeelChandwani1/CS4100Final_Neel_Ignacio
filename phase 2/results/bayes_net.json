@@ -1,0 +1,570 @@
+{
+  "summary": {
+    "n_splits": 20,
+    "mean": {
+      "n_edges": 18.0,
+      "n_params_learned": 163.2,
+      "test_ll_per_student_learned": -27.6919,
+      "test_ll_per_student_empty": -28.8677,
+      "test_ll_per_student_naive_bayes": -28.8194,
+      "bn_f1": 0.4363,
+      "bn_auc": 0.647,
+      "bn_label_ll": -0.5785,
+      "nb_f1": 0.4556,
+      "nb_auc": 0.6817,
+      "nb_label_ll": -0.6884,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335
+    },
+    "learned_beats_empty_test_ll": 20,
+    "learned_beats_nb_test_ll": 20,
+    "bn_auc_beats_nb": 5,
+    "bn_f1_beats_nb": 11,
+    "bn_label_ll_beats_nb": 20,
+    "bn_label_ll_beats_base_rate": 19,
+    "at_risk_parents_seed0": [
+      "failures"
+    ],
+    "at_risk_parent_sets_all_splits": [
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ],
+      [
+        "failures"
+      ]
+    ]
+  },
+  "per_split": [
+    {
+      "seed": 0,
+      "n_edges": 18,
+      "n_params_learned": 156,
+      "test_ll_per_student_learned": -27.704019258175062,
+      "test_ll_per_student_empty": -28.86998570906346,
+      "test_ll_per_student_naive_bayes": -28.756718423853744,
+      "bn_f1": 0.5116,
+      "bn_auc": 0.6676,
+      "bn_label_ll": -0.5590069256156383,
+      "nb_f1": 0.4651,
+      "nb_auc": 0.6742,
+      "nb_label_ll": -0.654668352938103,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 1,
+      "n_edges": 18,
+      "n_params_learned": 165,
+      "test_ll_per_student_learned": -27.73636846574412,
+      "test_ll_per_student_empty": -28.946026864938705,
+      "test_ll_per_student_naive_bayes": -28.872392455200785,
+      "bn_f1": 0.3226,
+      "bn_auc": 0.7119,
+      "bn_label_ll": -0.5420643677609218,
+      "nb_f1": 0.5217,
+      "nb_auc": 0.7199,
+      "nb_label_ll": -0.6045334866250872,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 2,
+      "n_edges": 18,
+      "n_params_learned": 162,
+      "test_ll_per_student_learned": -27.630830334493584,
+      "test_ll_per_student_empty": -28.520765898641596,
+      "test_ll_per_student_naive_bayes": -28.48142067563123,
+      "bn_f1": 0.4545,
+      "bn_auc": 0.6284,
+      "bn_label_ll": -0.5865219963531018,
+      "nb_f1": 0.5333,
+      "nb_auc": 0.6974,
+      "nb_label_ll": -0.6677145127466848,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 3,
+      "n_edges": 18,
+      "n_params_learned": 168,
+      "test_ll_per_student_learned": -28.21629318717303,
+      "test_ll_per_student_empty": -29.71172452831039,
+      "test_ll_per_student_naive_bayes": -29.6665549711036,
+      "bn_f1": 0.5217,
+      "bn_auc": 0.6684,
+      "bn_label_ll": -0.5656492913476381,
+      "nb_f1": 0.4082,
+      "nb_auc": 0.6662,
+      "nb_label_ll": -0.722799396515555,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 4,
+      "n_edges": 17,
+      "n_params_learned": 158,
+      "test_ll_per_student_learned": -27.57428499159535,
+      "test_ll_per_student_empty": -28.88263010032103,
+      "test_ll_per_student_naive_bayes": -28.787787980444115,
+      "bn_f1": 0.4545,
+      "bn_auc": 0.627,
+      "bn_label_ll": -0.5929070079967914,
+      "nb_f1": 0.4167,
+      "nb_auc": 0.7148,
+      "nb_label_ll": -0.6381847974643143,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 5,
+      "n_edges": 18,
+      "n_params_learned": 169,
+      "test_ll_per_student_learned": -27.751142049373115,
+      "test_ll_per_student_empty": -28.954569561723613,
+      "test_ll_per_student_naive_bayes": -28.911539357904704,
+      "bn_f1": 0.439,
+      "bn_auc": 0.623,
+      "bn_label_ll": -0.5915855093875667,
+      "nb_f1": 0.4783,
+      "nb_auc": 0.6546,
+      "nb_label_ll": -0.6814749607854808,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 6,
+      "n_edges": 16,
+      "n_params_learned": 157,
+      "test_ll_per_student_learned": -27.72168696097155,
+      "test_ll_per_student_empty": -29.10693967117658,
+      "test_ll_per_student_naive_bayes": -29.103020572208543,
+      "bn_f1": 0.4545,
+      "bn_auc": 0.6281,
+      "bn_label_ll": -0.5900016122192235,
+      "nb_f1": 0.4255,
+      "nb_auc": 0.6284,
+      "nb_label_ll": -0.7606633960385335,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 7,
+      "n_edges": 19,
+      "n_params_learned": 163,
+      "test_ll_per_student_learned": -27.597373384321813,
+      "test_ll_per_student_empty": -28.883010246297296,
+      "test_ll_per_student_naive_bayes": -28.949456523664917,
+      "bn_f1": 0.5366,
+      "bn_auc": 0.68,
+      "bn_label_ll": -0.5489322694428922,
+      "nb_f1": 0.4082,
+      "nb_auc": 0.6241,
+      "nb_label_ll": -0.8014517569982464,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 8,
+      "n_edges": 17,
+      "n_params_learned": 159,
+      "test_ll_per_student_learned": -27.199405250941822,
+      "test_ll_per_student_empty": -28.629654624527777,
+      "test_ll_per_student_naive_bayes": -28.633713163114546,
+      "bn_f1": 0.2667,
+      "bn_auc": 0.6571,
+      "bn_label_ll": -0.5649073764800459,
+      "nb_f1": 0.4889,
+      "nb_auc": 0.6241,
+      "nb_label_ll": -0.6670667895638268,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 9,
+      "n_edges": 18,
+      "n_params_learned": 166,
+      "test_ll_per_student_learned": -27.90417639512001,
+      "test_ll_per_student_empty": -29.175102066370354,
+      "test_ll_per_student_naive_bayes": -29.155363255444925,
+      "bn_f1": 0.359,
+      "bn_auc": 0.5798,
+      "bn_label_ll": -0.6341648698370268,
+      "nb_f1": 0.3415,
+      "nb_auc": 0.6618,
+      "nb_label_ll": -0.7064768848506864,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 10,
+      "n_edges": 19,
+      "n_params_learned": 173,
+      "test_ll_per_student_learned": -27.97736814561409,
+      "test_ll_per_student_empty": -28.971826663609342,
+      "test_ll_per_student_naive_bayes": -28.772337470370537,
+      "bn_f1": 0.4324,
+      "bn_auc": 0.7297,
+      "bn_label_ll": -0.5447272834048016,
+      "nb_f1": 0.48,
+      "nb_auc": 0.7743,
+      "nb_label_ll": -0.6019087801305786,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 11,
+      "n_edges": 19,
+      "n_params_learned": 164,
+      "test_ll_per_student_learned": -27.544119224524476,
+      "test_ll_per_student_empty": -28.7209123060988,
+      "test_ll_per_student_naive_bayes": -28.739429395894884,
+      "bn_f1": 0.381,
+      "bn_auc": 0.5874,
+      "bn_label_ll": -0.6185147126724965,
+      "nb_f1": 0.4091,
+      "nb_auc": 0.627,
+      "nb_label_ll": -0.770468361887135,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 12,
+      "n_edges": 18,
+      "n_params_learned": 163,
+      "test_ll_per_student_learned": -27.608486607656847,
+      "test_ll_per_student_empty": -29.13100688933533,
+      "test_ll_per_student_naive_bayes": -29.202450234805344,
+      "bn_f1": 0.4878,
+      "bn_auc": 0.656,
+      "bn_label_ll": -0.5608898599209211,
+      "nb_f1": 0.4,
+      "nb_auc": 0.6386,
+      "nb_label_ll": -0.8009414955687847,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 13,
+      "n_edges": 18,
+      "n_params_learned": 167,
+      "test_ll_per_student_learned": -27.976264532070942,
+      "test_ll_per_student_empty": -28.96429594349275,
+      "test_ll_per_student_naive_bayes": -29.03508013174491,
+      "bn_f1": 0.4545,
+      "bn_auc": 0.6266,
+      "bn_label_ll": -0.5951254342740191,
+      "nb_f1": 0.4082,
+      "nb_auc": 0.6176,
+      "nb_label_ll": -0.8612219841466311,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 14,
+      "n_edges": 15,
+      "n_params_learned": 153,
+      "test_ll_per_student_learned": -27.715765959660978,
+      "test_ll_per_student_empty": -28.74545357331735,
+      "test_ll_per_student_naive_bayes": -28.615359999464314,
+      "bn_f1": 0.5,
+      "bn_auc": 0.6597,
+      "bn_label_ll": -0.5632082878392822,
+      "nb_f1": 0.5217,
+      "nb_auc": 0.717,
+      "nb_label_ll": -0.5925615446845726,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 15,
+      "n_edges": 19,
+      "n_params_learned": 165,
+      "test_ll_per_student_learned": -27.921205128301526,
+      "test_ll_per_student_empty": -29.063706737759432,
+      "test_ll_per_student_naive_bayes": -29.042930994906367,
+      "bn_f1": 0.5217,
+      "bn_auc": 0.6651,
+      "bn_label_ll": -0.5690369888238932,
+      "nb_f1": 0.5,
+      "nb_auc": 0.6756,
+      "nb_label_ll": -0.7190445924002483,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 16,
+      "n_edges": 22,
+      "n_params_learned": 171,
+      "test_ll_per_student_learned": -27.82383221810794,
+      "test_ll_per_student_empty": -28.603960357705535,
+      "test_ll_per_student_naive_bayes": -28.541597683950943,
+      "bn_f1": 0.4286,
+      "bn_auc": 0.6103,
+      "bn_label_ll": -0.6055024028600705,
+      "nb_f1": 0.4783,
+      "nb_auc": 0.7112,
+      "nb_label_ll": -0.6443929033743282,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    },
+    {
+      "seed": 17,
+      "n_edges": 18,
+      "n_params_learned": 161,
+      "test_ll_per_student_learned": -27.48231161015238,
+      "test_ll_per_student_empty": -28.694072693136818,
+      "test_ll_per_student_naive_bayes": -28.58384410918195,
+      "bn_f1": 0.5106,
+      "bn_auc": 0.6589,
+      "bn_label_ll": -0.5748340139684182,
+      "nb_f1": 0.4706,
+      "nb_auc": 0.7409,
+      "nb_label_ll": -0.593657358821935,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 18,
+      "n_edges": 18,
+      "n_params_learned": 162,
+      "test_ll_per_student_learned": -27.379194529086384,
+      "test_ll_per_student_empty": -28.541695105564877,
+      "test_ll_per_student_naive_bayes": -28.408734506268992,
+      "bn_f1": 0.4878,
+      "bn_auc": 0.6506,
+      "bn_label_ll": -0.5683533871558559,
+      "nb_f1": 0.48,
+      "nb_auc": 0.7206,
+      "nb_label_ll": -0.6571633668416191,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.633549353646503
+    },
+    {
+      "seed": 19,
+      "n_edges": 17,
+      "n_params_learned": 162,
+      "test_ll_per_student_learned": -27.373267698666847,
+      "test_ll_per_student_empty": -28.23608710219608,
+      "test_ll_per_student_naive_bayes": -28.12787938268315,
+      "bn_f1": 0.2,
+      "bn_auc": 0.6252,
+      "bn_label_ll": -0.5942734725673299,
+      "nb_f1": 0.4762,
+      "nb_auc": 0.7467,
+      "nb_label_ll": -0.6210993007348633,
+      "base_rate_f1": 0.0,
+      "base_rate_auc": 0.5,
+      "base_rate_label_ll": -0.6335493536465029
+    }
+  ],
+  "edge_frequency_over_splits": {
+    "school -> age": 20,
+    "school -> address": 20,
+    "Medu -> Fedu": 20,
+    "Medu -> Mjob": 20,
+    "age -> guardian": 20,
+    "sex -> studytime": 20,
+    "famsup -> paid": 20,
+    "Dalc -> Walc": 20,
+    "failures -> at_risk": 20,
+    "address -> internet": 19,
+    "address -> traveltime": 18,
+    "paid -> higher": 18,
+    "famsize -> Pstatus": 13,
+    "guardian -> failures": 13,
+    "school -> famsup": 12,
+    "school -> schoolsup": 11,
+    "sex -> Dalc": 10,
+    "famsup -> internet": 9,
+    "age -> schoolsup": 9,
+    "sex -> freetime": 9,
+    "sex -> famsup": 7,
+    "romantic -> absences": 7,
+    "guardian -> nursery": 5,
+    "higher -> romantic": 5,
+    "sex -> romantic": 2,
+    "school -> traveltime": 2,
+    "Pstatus -> nursery": 2,
+    "paid -> nursery": 1,
+    "famsize -> famsup": 1,
+    "Mjob -> internet": 1,
+    "paid -> internet": 1,
+    "sex -> Pstatus": 1,
+    "school -> activities": 1,
+    "famsize -> nursery": 1,
+    "failures -> higher": 1,
+    "sex -> higher": 1
+  },
+  "seed0_edges": [
+    "school -> age",
+    "school -> address",
+    "famsize -> Pstatus",
+    "Medu -> Fedu",
+    "Medu -> Mjob",
+    "age -> guardian",
+    "school -> famsup",
+    "address -> traveltime",
+    "sex -> studytime",
+    "school -> schoolsup",
+    "famsup -> paid",
+    "guardian -> nursery",
+    "paid -> higher",
+    "address -> internet",
+    "famsup -> internet",
+    "sex -> romantic",
+    "Dalc -> Walc",
+    "failures -> at_risk"
+  ],
+  "seed0_search_trace": [
+    [
+      "start: no links",
+      -9234.87005856321
+    ],
+    [
+      "add Dalc -> Walc",
+      -9186.366855078451
+    ],
+    [
+      "add Medu -> Mjob",
+      -9140.348521536242
+    ],
+    [
+      "add Medu -> Fedu",
+      -9107.14410293772
+    ],
+    [
+      "add school -> age",
+      -9087.018638864114
+    ],
+    [
+      "add sex -> studytime",
+      -9074.488044702362
+    ],
+    [
+      "add age -> guardian",
+      -9063.561018094677
+    ],
+    [
+      "add famsup -> paid",
+      -9054.2084297653
+    ],
+    [
+      "add school -> address",
+      -9044.935812830192
+    ],
+    [
+      "add failures -> at_risk",
+      -9036.662769949344
+    ],
+    [
+      "add address -> traveltime",
+      -9030.75976254885
+    ],
+    [
+      "add address -> internet",
+      -9026.548836869459
+    ],
+    [
+      "add paid -> higher",
+      -9023.70973133096
+    ],
+    [
+      "add school -> schoolsup",
+      -9021.446269844248
+    ],
+    [
+      "add famsup -> internet",
+      -9019.587689723188
+    ],
+    [
+      "add famsize -> Pstatus",
+      -9018.276020818083
+    ],
+    [
+      "add school -> famsup",
+      -9017.515364294322
+    ],
+    [
+      "add sex -> romantic",
+      -9016.942194159965
+    ],
+    [
+      "add guardian -> nursery",
+      -9016.800252378467
+    ]
+  ]
+}

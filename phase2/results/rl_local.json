@@ -1,0 +1,22 @@
+{
+  "train_episodes": 600000,
+  "states_learned": 216,
+  "default_action": [
+    2,
+    2,
+    2
+  ],
+  "eval_episodes": 500,
+  "q_agent_greedy_frozen_mean": 8.255,
+  "q_agent_greedy_learning_mean": 8.24,
+  "q_agent_greedy_learning_sd": 2.53,
+  "random_valid_mean": 5.396,
+  "best_fixed_action": [
+    3,
+    2,
+    2
+  ],
+  "best_fixed_mean": 8.635,
+  "starter_harness_average": 8.403,
+  "starter_harness_last10": 7.745
+}
